@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Summarizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title">
+                <span class="gradient-text">Text Summarizer</span>
+            </h1>
+            <p class="app-subtitle">Transform any text into concise summaries in English and Hindi</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="section-header">
+                    <h2>Input Text</h2>
+                    <div class="language-indicator">
+                        <span class="indicator-label">Detected:</span>
+                        <span id="detectedLanguage" class="detected-lang">English</span>
+                    </div>
+                </div>
+                
+                <div class="input-container">
+                    <textarea 
+                        id="inputText" 
+                        class="text-input" 
+                        placeholder="Enter your text here to summarize..."
+                        rows="8"
+                        maxlength="10000"
+                    ></textarea>
+                    <div class="input-footer">
+                        <div class="char-counter">
+                            <span id="charCount">0</span> / 10,000 characters
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="sourceLanguage" class="form-label">Source Language</label>
+                    <select id="sourceLanguage" class="form-control">
+                        <option value="auto">Auto-detect</option>
+                        <option value="en">English</option>
+                        <option value="hi">Hindi (हिंदी)</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Controls Section -->
+            <section class="controls-section">
+                <div class="section-header">
+                    <h2>Configuration</h2>
+                </div>
+
+                <!-- <div class="form-group">
+                    <label for="targetLanguage" class="form-label">Target Language</label>
+                    <select id="targetLanguage" class="form-control">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi (हिंदी)</option>
+                    </select>
+                </div> -->
+
+
+
+                <div class="action-buttons">
+                    <button id="summarizeBtn" class="btn btn--primary btn--lg btn--full-width" disabled>
+                        <span class="btn-text">Summarize Text</span>
+                        <div class="loading-spinner hidden" id="loadingSpinner"></div>
+                    </button>
+                    <button id="clearBtn" class="btn btn--outline btn--full-width">
+                        Clear All
+                    </button>
+                </div>
+
+                <div class="keyboard-hint">
+                    <small>💡 Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to summarize</small>
+                </div>
+            </section>
+
+            <!-- Output Section -->
+            <section class="output-section">
+                <div class="section-header">
+                    <h2>Summary Output</h2>
+                    <div class="quality-indicator hidden" id="qualityIndicator">
+                        <span class="quality-label">Quality:</span>
+                        <span class="quality-badge" id="qualityBadge">Excellent</span>
+                    </div>
+                </div>
+
+                <div class="output-container">
+                    <textarea 
+                        id="outputText" 
+                        class="text-output" 
+                        readonly 
+                        placeholder="Your summary will appear here..."
+                        rows="8"
+                    ></textarea>
+                    <div class="output-footer">
+                        <div class="summary-char-counter">
+                            <span id="summaryCharCount">0</span> characters
+                        </div>
+                    </div>
+                </div>
+
+                <div class="output-actions">
+                    <button id="copyBtn" class="btn btn--secondary" disabled>
+                        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy to Clipboard
+                    </button>
+                    <button id="downloadBtn" class="btn btn--secondary" disabled>
+                        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7,10 12,15 17,10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Notification Toast -->
+        <div id="notification" class="notification hidden">
+            <div class="notification-content">
+                <span id="notificationMessage"></span>
+                <button id="closeNotification" class="notification-close">&times;</button>
+            </div>
+        </div>
+
+        <!-- Error Modal -->
+        <div id="errorModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Error</h3>
+                    <button id="closeModal" class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p id="errorMessage"></p>
+                </div>
+                <div class="modal-footer">
+                    <button id="retryBtn" class="btn btn--primary">Retry</button>
+                    <button id="cancelBtn" class="btn btn--outline">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

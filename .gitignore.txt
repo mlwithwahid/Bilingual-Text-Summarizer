@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+venv/
+env/
+.env
+.DS_Store
+Thumbs.db
+backend/models/lora-adapter/*.bin
+backend/models/lora-adapter/*.pt
+backend/models/lora-adapter/*.safetensors
+backend/models/lora-adapter/*.ckpt
